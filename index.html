@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MiniDualingo – Privat English Trainer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>MiniDualingo</h1>
+      <p>DE ↔ EN • C1 Business + Alltag</p>
+    </header>
+
+    <main class="container">
+      <section class="card stats">
+        <h2>Heute</h2>
+        <div class="stats-grid">
+          <div><span id="todayTarget">20</span><small>Ziel Vokabeln</small></div>
+          <div><span id="todayLearned">0</span><small>Heute geübt</small></div>
+          <div><span id="reviewQueue">0</span><small>Nochmal üben</small></div>
+          <div><span id="streak">0</span><small>Streak 🔥</small></div>
+        </div>
+      </section>
+
+      <section class="card" id="studyCard">
+        <h2>Lernen</h2>
+        <p class="pill" id="cardType">Vokabel</p>
+        <p class="prompt" id="prompt">Klicke auf „Session starten“</p>
+        <p class="example" id="exampleSentence"></p>
+        <details>
+          <summary>Lösung zeigen</summary>
+          <p id="solution"></p>
+        </details>
+        <div class="actions">
+          <button id="startSessionBtn">Session starten</button>
+          <button id="ratingEasy" disabled>✅ Geschafft</button>
+          <button id="ratingAlmost" disabled>🟨 Fast</button>
+          <button id="ratingHard" disabled>❌ Nicht</button>
+        </div>
+      </section>
+
+      <section class="card two-col">
+        <div>
+          <h2>Vokabel hinzufügen</h2>
+          <form id="vocabForm">
+            <input required id="deWord" placeholder="Deutsch" />
+            <input required id="enWord" placeholder="Englisch" />
+            <input required id="example" placeholder="Beispielsatz (EN)" />
+            <button type="submit">+ Vokabel</button>
+          </form>
+        </div>
+        <div>
+          <h2>Phrase hinzufügen</h2>
+          <form id="phraseForm">
+            <textarea required id="phraseText" placeholder="Englische Phrase/Satz"></textarea>
+            <textarea required id="phraseTranslation" placeholder="Deutsche Übersetzung"></textarea>
+            <button type="submit">+ Phrase</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Import</h2>
+        <p>JSON importieren (z. B. aus ChatGPT). Format siehe README.</p>
+        <input type="file" id="importFile" accept="application/json" />
+      </section>
+
+      <section class="card">
+        <h2>Deine Listen</h2>
+        <div class="list-grid">
+          <div>
+            <h3>Vokabeln</h3>
+            <ul id="vocabList"></ul>
+          </div>
+          <div>
+            <h3>Phrasen</h3>
+            <ul id="phraseList"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
